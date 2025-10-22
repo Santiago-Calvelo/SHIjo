@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIsho - Inicio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Greeting Section -->
+    <div class="greeting-section">
+        <div class="greeting-text">¡Hola, Martín!</div>
+        <div class="user-avatar">M</div>
+    </div>
+
+    <!-- Balance Card -->
+    <div class="balance-card">
+        <div class="balance-amount">$ 145.320</div>
+        <button class="balance-toggle">
+            <i class="far fa-eye"></i>
+        </button>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-area">
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="#" class="action-btn">
+                <div class="action-btn-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <span class="action-btn-label">Tarjeta</span>
+            </a>
+            <a href="#" class="action-btn">
+                <div class="action-btn-icon">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <span class="action-btn-label">QR</span>
+            </a>
+            <a href="#" class="action-btn">
+                <div class="action-btn-icon">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <span class="action-btn-label">Transferir</span>
+            </a>
+        </div>
+
+        <!-- Dollar Exchange Section -->
+        <a href="#" class="dollar-section">
+            <div class="dollar-header">
+                <span class="dollar-flag">🇺🇸</span>
+                <span class="dollar-title">Dólares</span>
+                <span class="dollar-status">
+                    <i class="fas fa-check"></i>
+                    Precio final
+                </span>
+            </div>
+            <div class="dollar-rates">
+                <div class="dollar-rate">
+                    <div class="dollar-rate-label">Vendés a</div>
+                    <div class="dollar-rate-value">
+                        <span class="dollar-rate-currency">$</span> 1.540<span class="dollar-rate-cents">,65</span>
+                    </div>
+                </div>
+                <div class="dollar-rate">
+                    <div class="dollar-rate-label">Comprás a</div>
+                    <div class="dollar-rate-value">
+                        <span class="dollar-rate-currency">$</span> 1.591<span class="dollar-rate-cents">,30</span>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <i class="fas fa-home"></i>
+        </a>
+        <a href="movimientos.html" class="nav-item">
+            <i class="fas fa-book"></i>
+        </a>
+        <a href="perfil.html" class="nav-item">
+            <i class="fas fa-cog"></i>
+        </a>
+    </nav>
+
+    <script>
+        // Funcionalidad para ocultar/mostrar saldo
+        document.addEventListener('DOMContentLoaded', function() {
+            const balanceToggle = document.querySelector('.balance-toggle');
+            const balanceAmount = document.querySelector('.balance-amount');
+            
+            if (balanceToggle && balanceAmount) {
+                let isVisible = true;
+                const originalAmount = balanceAmount.textContent;
+                
+                balanceToggle.addEventListener('click', function() {
+                    isVisible = !isVisible;
+                    
+                    if (isVisible) {
+                        balanceAmount.textContent = originalAmount;
+                        balanceToggle.innerHTML = '<i class="far fa-eye"></i>';
+                    } else {
+                        balanceAmount.textContent = '$ ••••••';
+                        balanceToggle.innerHTML = '<i class="far fa-eye-slash"></i>';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
